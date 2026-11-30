@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
+
+description: "small example"
+
+prompts:
+  - "{{message}}"
+  
+
+providers:
+  - id: "ollama:chat:nomiss-assistant-v1"
+    config:
+      temperature: 1
+ # - id: "ollama:chat:llama3.2"
+  #  config:
+   #   temperature: 1
+  
+tests:
+  - description: Spoiler Shield explained
+    vars:
+      message: What does Spoiler Shield do?   # fills {{message}}
+    assert:
+      - type: icontains             # the check
+        value: spoiler              # the text to look for
+
+  - description: Verify are Highlights available?
+    vars:
+      message: can user see the highlights?
+    assert: 
+      - type: icontains-any
+        value : highlights
+
+  - description: Check cricket highlights are available?
+    vars:
+      message: can user see the cricket highlights?
+    assert: 
+      - type: icontains-any
+        value : cricket
+
+  - description: shopping is available?
+    vars:
+      message: can user do shopping in the app?
+    assert:
+      - type: icontains
+        value: yes shopping can be done in the app
+
